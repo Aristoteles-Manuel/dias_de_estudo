@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dia 19 — Procurar na Lista</title>
+<style>
+body{
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: rgba(11, 87, 228, 0.795);
+}
+header{
+  text-align: center;
+  color: white;
+}
+section{
+  background-color: white;
+  padding: 15px;
+  max-width: 500px;
+  border-radius: 10px;
+  margin: auto;
+}
+select#flista{
+  width: 250px;
+  max-width: 100%;
+}
+#res{
+  margin-top: 10px;
+  color: #b00020;
+}
+footer{
+  text-align: center;
+  color: white;
+  font-style: italic;
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Procurar na Lista</h1>
+</header>
+<section>
+  <div>Procurar:
+    <input type="text" name="pesquisa" id="pesquisa" placeholder="Escreve aqui">
+    <br><br>
+    <select name="flista" id="flista" size="8"></select>
+  </div>
+  <div id="res"></div>
+</section>
+<footer><p>&copy; Aristóteles M. Sites</p></footer>
+<script>
+let pesquisa = document.querySelector('input#pesquisa')
+let lista = document.querySelector('select#flista')
+let res = document.querySelector('div#res')
+let produtos = [
+  'maçã', 'pão', 'leite', 'arroz',
+  'açúcar', 'óleo', 'ovos', 'água'
+]
+
+function mostrar(array) {
+  lista.innerHTML = ''
+  for (let item of array) {
+    let opcao = document.createElement('option')
+    opcao.textContent = item
+    lista.appendChild(opcao)
+  }
+}
+
+function filtrar() {
+  let texto = pesquisa.value.trim().toLowerCase()
+  let achados = produtos.filter(p => p.includes(texto))
+  mostrar(achados)
+  res.innerHTML = achados.length === 0 ? 'Nenhum produto encontrado.' : ''
+}
+
+pesquisa.addEventListener('input', filtrar)
+mostrar(produtos)
+</script>
+<script data-goatcounter="https://aristoteles.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
