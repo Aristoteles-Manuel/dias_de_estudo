@@ -27,6 +27,7 @@ A página inicial (`index.html`) lista todos os dias e destaca o mais recente.
 | 17 | Hora do Dia |
 | 18 | Listas da Mãe e do Pai |
 | 19 | Procurar na Lista |
+| 20 | Desconto na Lista |
 
 ## Como correr
 

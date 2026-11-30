@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dia 20 — Desconto na Lista</title>
+<style>
+body{
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: rgba(11, 87, 228, 0.795);
+}
+header{
+  text-align: center;
+  color: white;
+}
+section{
+  background-color: white;
+  padding: 15px;
+  max-width: 500px;
+  border-radius: 10px;
+  margin: auto;
+}
+select#flista{
+  width: 250px;
+  max-width: 100%;
+}
+footer{
+  text-align: center;
+  color: white;
+  font-style: italic;
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Lista com Preços</h1>
+</header>
+<section>
+  <div>
+    <select name="flista" id="flista" size="6"></select>
+    <br><br>
+    <input type="button" value="Desconto de 20%" onclick="desconto()">
+    <input type="button" value="Repor" onclick="repor()">
+  </div>
+</section>
+<footer><p>&copy; Aristóteles M. Sites</p></footer>
+<script>
+let lista = document.querySelector('select#flista')
+let nomes = [
+  'maçã', 'pão', 'leite',
+  'arroz', 'açúcar', 'óleo'
+]
+let base = [500, 150, 900, 1200, 700, 1500]
+let precos = base
+
+function mostrar() {
+  lista.innerHTML = ''
+  for (let i = 0; i < nomes.length; i++) {
+    let opcao = document.createElement('option')
+    opcao.textContent = `${nomes[i]} - ${precos[i]} Kz`
+    lista.appendChild(opcao)
+  }
+}
+
+function desconto() {
+  precos = base.map(p => p * 0.8)
+  mostrar()
+}
+
+function repor() {
+  precos = base
+  mostrar()
+}
+
+mostrar()
+</script>
+<script data-goatcounter="https://aristoteles.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
