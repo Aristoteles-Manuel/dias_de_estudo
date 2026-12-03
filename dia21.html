@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dia 21 — Total da Compra</title>
+<style>
+body{
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: rgba(11, 87, 228, 0.795);
+}
+header{
+  text-align: center;
+  color: white;
+}
+section{
+  background-color: white;
+  padding: 15px;
+  max-width: 500px;
+  border-radius: 10px;
+  margin: auto;
+}
+select#flista{
+  width: 250px;
+  max-width: 100%;
+}
+#res{
+  margin-top: 12px;
+  font-size: 1.2em;
+  font-weight: bold;
+}
+footer{
+  text-align: center;
+  color: white;
+  font-style: italic;
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Total da Compra</h1>
+</header>
+<section>
+  <div>
+    <select name="flista" id="flista" size="6"></select>
+    <br><br>
+    <input type="button" value="Calcular total" onclick="calcular()">
+    <input type="button" value="Limpar" onclick="limpar()">
+  </div>
+  <div id="res"></div>
+</section>
+<footer><p>&copy; Aristóteles M. Sites</p></footer>
+<script>
+let lista = document.querySelector('select#flista')
+let res = document.querySelector('div#res')
+let nomes = [
+  'maçã', 'pão', 'leite',
+  'arroz', 'açúcar', 'óleo'
+]
+let precos = [500, 150, 900, 1200, 700, 1500]
+
+function mostrar() {
+  lista.innerHTML = ''
+  for (let i = 0; i < nomes.length; i++) {
+    let opcao = document.createElement('option')
+    opcao.textContent = `${nomes[i]} - ${precos[i]} Kz`
+    lista.appendChild(opcao)
+  }
+}
+
+function calcular() {
+  let total = precos.reduce((acc, p) => acc + p, 0)
+  res.innerHTML = `Total: ${total} Kz`
+}
+
+function limpar() {
+  res.innerHTML = ''
+}
+
+mostrar()
+</script>
+<script data-goatcounter="https://aristoteles.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

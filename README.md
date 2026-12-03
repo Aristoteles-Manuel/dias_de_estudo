@@ -28,6 +28,7 @@ A página inicial (`index.html`) lista todos os dias e destaca o mais recente.
 | 18 | Listas da Mãe e do Pai |
 | 19 | Procurar na Lista |
 | 20 | Desconto na Lista |
+| 21 | Total da Compra |
 
 ## Como correr
 
