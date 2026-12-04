@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partículas que seguem o rato</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #070b28; overflow: hidden; touch-action: none; }
+  canvas { display: block; width: 100%; height: 100%; }
+  #dica {
+    position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%);
+    color: #8a93b8; font: 14px system-ui, sans-serif; letter-spacing: .5px;
+    pointer-events: none; transition: opacity .6s; white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="dica">mexe o rato ou o dedo · as partículas seguem-te</div>
+
+<script>
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+
+let W, H, dpr;
+function resize() {
+  dpr = window.devicePixelRatio || 1;
+  W = window.innerWidth;
+  H = window.innerHeight;
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = '#070b28';
+  ctx.fillRect(0, 0, W, H);
+}
+window.addEventListener('resize', resize);
+resize();
+
+const random = n => Math.random() * n;
+
+// ---------- O efeito (é este o código do vídeo) ----------
+const ps = Array.from({length: 140}, () => ({
+  x: random(W), y: random(H),
+  vx: 0, vy: 0, k: 0.002 + random(0.012)
+}));
+const mouse = { x: W / 2, y: H / 2 };
+
+function frame() {
+  for (const p of ps) {
+    p.vx += (mouse.x - p.x) * p.k;
+    p.vy += (mouse.y - p.y) * p.k;
+    p.vx *= 0.985;  p.vy *= 0.985;
+    p.x += p.vx;    p.y += p.vy;
+  }
+}
+
+// ---------- Desenho ----------
+function draw() {
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.fillStyle = 'rgba(7,11,40,0.20)';
+  ctx.fillRect(0, 0, W, H);
+  ctx.globalCompositeOperation = 'lighter';
+  for (const p of ps) {
+    const sp = Math.hypot(p.vx, p.vy);
+    ctx.fillStyle = `hsl(${190 + Math.min(sp * 9, 150)}, 95%, 60%)`;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalCompositeOperation = 'source-over';
+}
+
+// ---------- Rato, dedo e modo automático ----------
+let ativo = false, ultimo = 0;
+function mover(e) {
+  mouse.x = e.clientX;
+  mouse.y = e.clientY;
+  ativo = true;
+  ultimo = performance.now();
+  document.getElementById('dica').style.opacity = 0;
+}
+window.addEventListener('pointermove', mover);
+window.addEventListener('pointerdown', mover);
+
+function loop(agora) {
+  // se ninguém mexe durante 3 s, o cursor passeia sozinho
+  if (!ativo || agora - ultimo > 3000) {
+    const t = agora / 1000;
+    mouse.x = W / 2 + (W * 0.34) * Math.sin(t * 1.25);
+    mouse.y = H / 2 + (H * 0.30) * Math.sin(t * 1.85 + 1);
+  }
+  frame();
+  draw();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+<script data-goatcounter="https://aristoteles.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
