@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dia 22 — Teste de Reflexos</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; padding:16px;
+  display:flex; flex-direction:column; gap:14px;
+  font-family:Arial, Helvetica, sans-serif;
+  background:linear-gradient(#0f1f7a,#0b57e4);
+  color:white; text-align:center;
+}
+h1{margin:4px 0}
+#area{
+  flex:1; min-height:360px; width:100%; max-width:500px; margin:auto;
+  border:0; border-radius:20px; color:white;
+  font-size:2rem; font-weight:bold; background:#2b2f45;
+  touch-action:manipulation; user-select:none; -webkit-user-select:none;
+}
+#area.espera{background:#d93636}
+#area.agora{background:#22a84a}
+footer{font-style:italic}
+</style>
+</head>
+<body>
+<h1>Teste de Reflexos</h1>
+<button id="area">Toca para começar</button>
+<footer>&copy; Aristóteles M. Sites</footer>
+<script>
+const area = document.querySelector('#area')
+let estado = 'parado'
+let inicio = 0
+
+function esperar() {
+  estado = 'espera'
+  area.className = 'espera'
+  area.textContent = 'Espera pelo verde...'
+  let tempo = 1500 + Math.random() * 3000
+  setTimeout(verde, tempo)
+}
+
+function verde() {
+  estado = 'agora'
+  area.className = 'agora'
+  area.textContent = 'TOCA!'
+  inicio = Date.now()
+}
+
+function tocar() {
+  if (estado === 'parado') {
+    esperar()
+  } else if (estado === 'agora') {
+    let ms = Date.now() - inicio
+    estado = 'parado'
+    area.className = ''
+    area.innerHTML = `${ms} ms<br><small>Toca para repetir</small>`
+  }
+}
+
+area.addEventListener('pointerdown', tocar)
+</script>
+<script data-goatcounter="https://aristoteles.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
