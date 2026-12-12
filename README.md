@@ -30,6 +30,8 @@ A página inicial (`index.html`) lista todos os dias e destaca o mais recente.
 | 20 | Desconto na Lista |
 | 21 | Total da Compra |
 | 22 | Teste de Reflexos |
+| 23 | Somar Números |
+| 24 | Quem Sou Eu? |
 
 ## Como correr
 

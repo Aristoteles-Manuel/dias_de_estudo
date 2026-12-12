@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dia 23 — Somar Números</title>
+<style>
+body{
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: rgba(11, 87, 228, 0.795);
+}
+header{ text-align: center; color: white; }
+section{
+  background-color: white;
+  padding: 15px;
+  max-width: 500px;
+  border-radius: 10px;
+  margin: auto;
+}
+input[type=number]{ width: 120px; padding: 6px; font-size: 1em; }
+#res{ margin-top: 12px; font-size: 1.4em; font-weight: bold; }
+footer{ text-align: center; color: white; font-style: italic; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Somar Números</h1>
+</header>
+<section>
+  <div>
+    Número 1: <input type="number" id="n1" value="5"><br><br>
+    Número 2: <input type="number" id="n2" value="3"><br><br>
+    <input type="button" value="Somar" onclick="somar()">
+    <input type="button" value="Corrigir" onclick="corrigir()">
+  </div>
+  <div id="res"></div>
+</section>
+<footer><p>&copy; Aristóteles M. Sites</p></footer>
+<script>
+let n1 = document.querySelector('#n1')
+let n2 = document.querySelector('#n2')
+let res = document.querySelector('#res')
+
+function somar() {
+  let a = n1.value
+  let b = n2.value
+  res.innerHTML = a + b
+}
+
+function corrigir() {
+  let a = Number(n1.value)
+  let b = Number(n2.value)
+  res.innerHTML = a + b
+}
+</script>
+<script data-goatcounter="https://aristoteles.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

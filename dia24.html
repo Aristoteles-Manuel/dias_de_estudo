@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dia 24 — Quem sou eu?</title>
+<style>
+body{
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: rgba(11, 87, 228, 0.795);
+}
+header{ text-align: center; color: white; }
+section{
+  background-color: white;
+  padding: 15px;
+  max-width: 500px;
+  border-radius: 10px;
+  margin: auto;
+}
+#res{ margin-top: 12px; font-size: 1.6em; font-weight: bold; min-height: 1.4em; }
+footer{ text-align: center; color: white; font-style: italic; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Quem sou eu?</h1>
+</header>
+<section>
+  <div>
+    <input type="button" value="normal()" onclick="pessoa.normal()">
+    <input type="button" value="arrow()" onclick="pessoa.arrow()">
+  </div>
+  <div id="res"></div>
+</section>
+<footer><p>&copy; Aristóteles M. Sites</p></footer>
+<script>
+let res = document.querySelector('#res')
+
+const pessoa = {
+  nome: 'Aristóteles',
+  normal() {
+    res.innerHTML = this.nome
+  },
+  arrow: () => {
+    res.innerHTML = this.nome
+  }
+}
+</script>
+<script data-goatcounter="https://aristoteles.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
