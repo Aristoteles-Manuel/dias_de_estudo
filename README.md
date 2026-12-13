@@ -32,6 +32,7 @@ A página inicial (`index.html`) lista todos os dias e destaca o mais recente.
 | 22 | Teste de Reflexos |
 | 23 | Somar Números |
 | 24 | Quem Sou Eu? |
+| 25 | Levantar Tudo |
 
 ## Como correr
 

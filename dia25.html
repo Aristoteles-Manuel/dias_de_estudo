@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dia 25 — Levantar tudo</title>
+<style>
+body{
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: rgba(11, 87, 228, 0.795);
+}
+header{
+  text-align: center;
+  color: white;
+}
+section{
+  background-color: white;
+  padding: 15px;
+  max-width: 500px;
+  border-radius: 10px;
+  margin: auto;
+  text-align: center;
+}
+#conta{
+  font-size: 48px;
+  font-weight: bold;
+}
+button{
+  font-size: 22px;
+  padding: 8px 22px;
+  cursor: pointer;
+}
+#extrato{
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  font-size: 16px;
+  line-height: 20px;
+}
+footer{
+  text-align: center;
+  color: white;
+  font-style: italic;
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Saldo</h1>
+</header>
+<section>
+  <div id="conta">5500 Kz</div>
+  <button id="levantar">Levantar tudo</button>
+  <ul id="extrato"></ul>
+</section>
+<footer><p>&copy; Aristóteles M. Sites</p></footer>
+<script>
+const conta = document.querySelector('#conta')
+const extrato = document.querySelector('#extrato')
+const btn = document.querySelector('#levantar')
+
+let saldo = 5500
+
+btn.addEventListener('click', levantarTudo)
+
+function mostrar(valor) {
+  conta.innerHTML = valor + ' Kz'
+  extrato.innerHTML += '<li>Saldo: ' + valor + ' Kz</li>'
+}
+
+function levantarTudo() {
+  while (saldo > 0) {
+    saldo = saldo - 1000
+    mostrar(saldo)
+  }
+}
+</script>
+<script data-goatcounter="https://aristoteles.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
