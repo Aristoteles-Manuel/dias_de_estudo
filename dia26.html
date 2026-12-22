@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dia 26 — Palavra-passe</title>
+<style>
+body{ font-family: Arial, Helvetica, sans-serif; background-color: rgba(11, 87, 228, 0.795); }
+header{ text-align: center; color: white; }
+section{ background-color: white; padding: 15px; max-width: 500px; border-radius: 10px; margin: auto; }
+input[type=text]{ width: 90%; padding: 8px; font-size: 1.1em; }
+#res{ margin-top: 12px; padding: 10px; border-radius: 8px; font-size: 1.3em; font-weight: bold; min-height: 1.4em; }
+.erro{ background:#ffe8e8; border:3px solid #dc2626; color:#b91c1c; }
+.ok{ background:#e2f7e8; border:3px solid #22a050; color:#146e32; }
+footer{ text-align: center; color: white; font-style: italic; }
+</style>
+</head>
+<body>
+<header><h1>Criar conta</h1></header>
+<section>
+  <div>
+    Palavra-passe:<br>
+    <input type="text" id="senha" placeholder="não uses a tua palavra-passe real"><br><br>
+    <input type="button" value="Criar conta" onclick="criar()">
+  </div>
+  <div id="res"></div>
+</section>
+<footer><p>&copy; Aristóteles M. Sites</p></footer>
+<script>
+let senha = document.querySelector('#senha')
+let res = document.querySelector('#res')
+
+function validar(senha) {
+  if (senha.length < 8) {
+    return 'Mínimo 8 caracteres'
+  }
+  if (senha === senha.toLowerCase()) {
+    return 'Falta uma maiúscula'
+  }
+  if (!/\d/.test(senha)) {
+    return 'Falta um número'
+  }
+  return 'Palavra-passe forte'
+}
+
+function criar() {
+  let msg = validar(senha.value)
+  res.innerHTML = msg
+  res.className = msg === 'Palavra-passe forte' ? 'ok' : 'erro'
+}
+</script>
+<script data-goatcounter="https://aristoteles.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
