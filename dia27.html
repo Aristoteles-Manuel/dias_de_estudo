@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dia 27 — Quantos dias faltam?</title>
+<style>
+body{ font-family: Arial, Helvetica, sans-serif; background-color: rgba(11, 87, 228, 0.795); }
+header{ text-align: center; color: white; }
+section{ background-color: white; padding: 15px; max-width: 500px; border-radius: 10px; margin: auto; }
+input[type=date]{ width: 90%; padding: 8px; font-size: 1.1em; }
+#res{ margin-top: 12px; padding: 10px; border-radius: 8px; font-size: 1.3em; font-weight: bold; min-height: 1.4em; }
+.erro{ background:#ffe8e8; border:3px solid #dc2626; color:#b91c1c; }
+.ok{ background:#e2f7e8; border:3px solid #22a050; color:#146e32; }
+footer{ text-align: center; color: white; font-style: italic; }
+</style>
+</head>
+<body>
+<header><h1>Quantos dias faltam?</h1></header>
+<section>
+  <div>
+    Data do evento:<br>
+    <input type="date" id="data"><br><br>
+    <input type="button" value="Contar" onclick="contar()">
+  </div>
+  <div id="res"></div>
+</section>
+<footer><p>&copy; Aristóteles M. Sites</p></footer>
+<script>
+let data = document.querySelector('#data')
+let res = document.querySelector('#res')
+
+function faltam(data) {
+  const hoje = new Date()
+  const alvo = new Date(data + 'T00:00:00')
+  const ms = alvo - hoje
+  const dias = Math.ceil(ms / 86400000)
+  if (dias < 0) return 'Essa data já passou'
+  if (dias === 0) return 'É hoje!'
+  if (dias === 1) return 'Falta 1 dia'
+  return 'Faltam ' + dias + ' dias'
+}
+
+function contar() {
+  if (data.value === '') {
+    res.innerHTML = 'Escolhe uma data'
+    res.className = 'erro'
+    return
+  }
+  let msg = faltam(data.value)
+  res.innerHTML = msg
+  res.className = msg === 'Essa data já passou' ? 'erro' : 'ok'
+}
+</script>
+<script data-goatcounter="https://aristoteles.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

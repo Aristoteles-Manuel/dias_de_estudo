@@ -34,6 +34,7 @@ A página inicial (`index.html`) lista todos os dias e destaca o mais recente.
 | 24 | Quem Sou Eu? |
 | 25 | Levantar Tudo |
 | 26 | Palavra-passe |
+| 27 | Quantos dias faltam? |
 
 ## Como correr
 
