@@ -137,9 +137,15 @@
 
         document.getElementById('texto-progresso').textContent = `Dia ${ultimo.n} de ${TOTAL}`
         document.getElementById('barra').style.width = `${(ultimo.n / TOTAL) * 100}%`
-        document.getElementById('hoje-titulo').textContent = `Dia ${ultimo.n} · ${ultimo.nome}`
-        document.getElementById('hoje-desc').textContent = ultimo.desc || 'Abre o exercício e experimenta.'
-        document.getElementById('hoje-link').href = `dia${ultimo.n}.html`
+        // Destaque especial. Para voltar a mostrar o último dia, troca por: const ESPECIAL = null
+        const ESPECIAL = {
+            titulo: 'Especial · Login de Natal 🎄',
+            desc: 'Preenche o login e vê o que acontece. É uma demonstração: não uses uma palavra-passe verdadeira.',
+            link: 'natal/'
+        }
+        document.getElementById('hoje-titulo').textContent = ESPECIAL ? ESPECIAL.titulo : `Dia ${ultimo.n} · ${ultimo.nome}`
+        document.getElementById('hoje-desc').textContent = ESPECIAL ? ESPECIAL.desc : ultimo.desc || 'Abre o exercício e experimenta.'
+        document.getElementById('hoje-link').href = ESPECIAL ? ESPECIAL.link : `dia${ultimo.n}.html`
 
         const lista = document.getElementById('lista')
         for (const dia of [...DIAS].reverse()) {
