@@ -1,0 +1,26 @@
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, sans-serif; }
+[hidden] { display: none !important; }
+body { min-height: 100vh; display: grid; place-items: center; padding: 16px;
+       background: linear-gradient(to top, #F2D8C9, #d98884); color: #2b1a1a; }
+#neve { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+main { width: 100%; max-width: 360px; background: #fff; border-radius: 20px; overflow: hidden;
+       box-shadow: 0 8px 30px rgba(0,0,0,.18); }
+#imagem { height: 200px; background: url(../feliz-natal.jpg) center / cover; }
+#painel { padding: 24px; }
+h1, h2 { text-align: center; }
+p { margin: 12px 0; }
+label { display: block; margin: 8px 0 4px; font-weight: 600; font-size: .9rem; }
+input { width: 100%; padding: 10px 12px; font-size: 1rem; border: 2px solid #F2D8C9; border-radius: 8px; }
+input[aria-invalid="true"] { border-color: #b00020; }
+small { display: block; min-height: 1.2em; color: #b00020; }
+.senha { display: flex; gap: 6px; }
+button { padding: 10px 14px; font-size: 1rem; border: 0; border-radius: 8px; background: #F2D8C9; color: #2b1a1a; cursor: pointer; }
+#entrar, #voltar { width: 100%; margin-top: 8px; background: #9c3d3d; color: #fff; }
+button:disabled { opacity: .6; cursor: wait; }
+.aviso { font-size: .8rem; color: #6b5555; text-align: center; margin-bottom: 0; }
+#sucesso { text-align: center; }
+@media (min-width: 768px) {
+  main { max-width: 950px; display: grid; grid-template-columns: 1fr 1fr; min-height: 520px; }
+  #imagem { height: auto; }
+  #painel { align-self: center; padding: 40px; }
+}
